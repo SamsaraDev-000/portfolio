@@ -1,0 +1,415 @@
+:root {
+    /* Deep Developer Theme */
+    --bg-body: #0f172a;
+    /* Deep Slate */
+    --bg-light: #1e293b;
+    /* Lighter Slate for sections/cards */
+    --bg-glass: rgba(15, 23, 42, 0.8);
+
+    --text-main: #f8fafc;
+    /* Off-white for high contrast */
+    --text-muted: #94a3b8;
+    /* Muted blue-grey */
+
+    --primary: #38bdf8;
+    /* Electric Sky Blue */
+    --primary-hover: #0ea5e9;
+    --accent: #10b981;
+    /* Emerald Green for success/action */
+
+    --border: #334155;
+    /* Subtle border */
+
+    /* Typography */
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Fira Code', 'JetBrains Mono', monospace;
+    /* Dev touch */
+
+    /* Spacing & Radii */
+    --container-width: 1024px;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 5rem;
+    --header-height: 80px;
+    --radius: 12px;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+ul {
+    list-style: none;
+}
+
+.hero-name {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -0.01em;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.intro {
+    font-size: 1.2rem;
+    margin-bottom: 0.5 rem;
+}
+
+/* Utilities */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background-color: var(--primary);
+    color: var(--bg-body);
+    font-weight: 600;
+    border-radius: 50px;
+    border: 2px solid var(--primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(56, 189, 248, 0.2);
+    font-size: 1.1rem;
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.3);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+    border: 2px solid var(--border);
+}
+
+.btn-outline:hover {
+    background-color: var(--bg-light);
+    color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.contact-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-whatsapp {
+    background-color: #25D366;
+    border-color: #25D366;
+    color: white;
+    border-radius: 50px;
+    /* Match other buttons */
+}
+
+.btn-whatsapp:hover {
+    background-color: transparent;
+    color: #25D366;
+    border-color: #25D366;
+}
+
+/* Header */
+.header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.05em;
+    color: var(--primary);
+}
+
+.nav-list {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.nav-list a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.nav-list a:hover {
+    color: var(--primary);
+}
+
+/* Hero */
+.hero {
+    padding: 12rem 0 10rem;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    min-height: 90vh;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: clamp(4rem, 10vw, 7rem);
+    line-height: 1.05;
+    margin-bottom: 2rem;
+    letter-spacing: -0.03em;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.highlight {
+    color: var(--primary);
+    -webkit-text-fill-color: var(--primary);
+    /* reset gradient if needed */
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* Sections General */
+.section {
+    padding: var(--spacing-lg) 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+    letter-spacing: -0.01em;
+}
+
+/* Project */
+.project-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    background-color: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--spacing-sm);
+    /* Inner padding frame */
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 768px) {
+    .project-card {
+        grid-template-columns: 1.3fr 0.7fr;
+        padding: 0;
+        /* Removing padding for split flush layout */
+    }
+
+    .project-image {
+        border-right: 1px solid var(--border);
+    }
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    /* Reset for flush fit */
+}
+
+/* If single column, add radius back via overflow hidden on parent */
+
+.project-info {
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.project-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-main);
+}
+
+.project-desc {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.project-tags {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.project-tags span {
+    background-color: rgba(56, 189, 248, 0.1);
+    /* Primary tint */
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--primary);
+    width: fit-content;
+    padding-bottom: 2px;
+}
+
+.link-arrow:hover {
+    color: var(--primary);
+    border-color: transparent;
+}
+
+/* About */
+.about-content {
+    max-width: 750px;
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* Contact */
+.contact-text {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Footer */
+.footer {
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid var(--border);
+    margin-top: var(--spacing-lg);
+    background-color: var(--bg-body);
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.footer p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.social-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.social-links a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.social-links a:hover {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+/* Responsive Overrides */
+@media (max-width: 640px) {
+    .nav-list {
+        display: none;
+        /* In a real app we'd have a hamburger menu, keeping it simple as requested */
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+.btn,
+button {
+    transition: all 0.3s ease;
+}
+
+.btn:hover,
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
